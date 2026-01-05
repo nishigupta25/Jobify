@@ -1,10 +1,11 @@
 const User = require('../models/User')
 const jwt= require('jsonwebtoken')
-const UnauthenticatedError = require("../errors/unauthenticated")
+const CustomAPIError = require("../errors/custom-api");
+const { StatusCodes } = require('http-status-codes');
 const auth=(req,res,next)=>{
     const AuthHeader=req.headers.authorization;
     if(!AuthHeader||!AuthHeader.startsWith("Bearer"))
-        throw new UnauthenticatedError ('Authentication Invalid')
+        throw new CustomAPIError ('Authentication Invalid',StatusCodes.UNAUTHORIZED)
     
     const token =AuthHeader.split(" ")[1]
 
@@ -14,8 +15,7 @@ const auth=(req,res,next)=>{
      next();
     }
     catch(err){
-        throw new UnauthenticatedError('Authentication Invalid')
-
+        throw new CustomAPIError ('Authentication Invalid',StatusCodes.UNAUTHORIZED)
     }
 }
 module.exports=auth
